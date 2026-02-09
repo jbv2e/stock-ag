@@ -1,0 +1,23 @@
+{
+  "name": "stock-ag-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:api": "pnpm --filter stock-api start:dev",
+    "dev:web": "pnpm --filter stock-web start:dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "prettier": "^3.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@10.29.1",
+  "dependencies": {
+    "socket.io-client": "^4.8.3"
+  }
+}
