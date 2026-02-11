@@ -1,24 +1,30 @@
-import { StockCard } from "@/components/stock-card"
-import { AlertList } from "@/components/alert-list"
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
+import { MainLayout } from "@/components/layout/main-layout"
+import { Dashboard } from "@/pages/dashboard"
+import { StockList } from "@/pages/stock-list"
+import { StockDetail } from "@/pages/stock-detail"
+import { AdminDashboard } from "@/pages/admin/dashboard"
+import { UserManagement } from "@/pages/admin/user-management"
+import { SystemSettings } from "@/pages/admin/system-settings"
 
 function App() {
   return (
-    <div className="min-h-screen bg-background text-foreground p-8 flex flex-col items-center space-y-8">
-      <h1 className="text-4xl font-bold tracking-tight bg-gradient-to-r from-blue-400 to-purple-600 text-transparent bg-clip-text">
-        Stock Alert Pro
-      </h1>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <StockCard symbol="005930" name="Samsung Electronics" />
-        <StockCard symbol="000660" name="SK Hynix" />
-      </div>
-
-      <AlertList />
-
-      <div className="text-muted-foreground text-sm">
-        Connects to ws://localhost:3000/stock
-      </div>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<MainLayout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="stocks" element={<StockList />} />
+          <Route path="stocks/:symbol" element={<StockDetail />} />
+          <Route path="admin">
+            <Route index element={<AdminDashboard />} />
+            <Route path="users" element={<UserManagement />} />
+            <Route path="settings" element={<SystemSettings />} />
+          </Route>
+          {/* Fallback */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 

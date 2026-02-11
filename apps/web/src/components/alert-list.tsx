@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { BellIcon, Trash2Icon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"

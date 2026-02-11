@@ -21,6 +21,11 @@ export class StockGateway implements OnGatewayConnection, OnGatewayDisconnect {
   server: Server;
 
   private readonly logger = new Logger(StockGateway.name);
+  private activeSymbols = new Set<string>();
+
+  getActiveSymbols(): string[] {
+    return Array.from(this.activeSymbols);
+  }
 
   handleConnection(client: Socket) {
     this.logger.log(`Client connected: ${client.id}`);
@@ -36,6 +41,7 @@ export class StockGateway implements OnGatewayConnection, OnGatewayDisconnect {
     @ConnectedSocket() client: Socket,
   ) {
     client.join(symbol);
+    this.activeSymbols.add(symbol);
     this.logger.log(`Client ${client.id} subscribed to ${symbol}`);
     return { event: 'subscribed', data: symbol };
   }

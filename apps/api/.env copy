@@ -1,0 +1,11 @@
+DB_HOST=localhost
+DB_PORT=5432
+DB_USERNAME=stock_user
+DB_PASSWORD=stock_password
+DB_DATABASE=stock_db
+REDIS_HOST=localhost
+REDIS_PORT=6379
+
+KOREIS_APPKEY: 한국투자증권 App Key
+KOREIS_APPSECRET: 한국투자증권 App Secret
+TELEGRAM_BOT_TOKEN: 텔레그램 봇 토큰

@@ -1,7 +1,6 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { StockGateway } from './stock.gateway';
-// import { AlertService } from '../alert/alert.service'; // Circular dependency risk, better use event emitter or separate processor
-// For now, we'll keep it simple. If AlertService triggers notifications, we might inject it or NotificationService directly.
+import { KoreaInvestmentAdapter } from '../broker/adapters/korea-investment.adapter';
 
 @Injectable()
 export class RealtimeService implements OnModuleInit {
@@ -9,16 +8,30 @@ export class RealtimeService implements OnModuleInit {
 
   constructor(
     private stockGateway: StockGateway,
-    // private alertService: AlertService, 
+    private brokerAdapter: KoreaInvestmentAdapter,
   ) {}
 
   onModuleInit() {
-    // In a real scenario with Redis Pub/Sub:
-    // this.redisClient.subscribe('price_updates', (message) => { ... });
-    
-    // For MVP/Demo without actual Redis Publisher yet (since Broker Adapter is just REST for now),
-    // we might simulate price updates or rely on polling (as backup) to trigger this.
-    // Or, BrokerAdapter calls this service when it fetches new data.
+    this.startPolling();
+  }
+
+  private startPolling() {
+    // Poll every 2 seconds
+    setInterval(async () => {
+        const symbols = this.stockGateway.getActiveSymbols();
+        if (symbols.length === 0) return;
+
+        this.logger.debug(`Polling prices for: ${symbols.join(', ')}`);
+        
+        for (const symbol of symbols) {
+            try {
+                const priceData = await this.brokerAdapter.getCurrentPrice(symbol);
+                await this.handlePriceUpdate(symbol, priceData);
+            } catch (error) {
+                this.logger.error(`Failed to poll price for ${symbol}`, error.message);
+            }
+        }
+    }, 2000);
   }
 
   // Called by BrokerAdapter (or Redis Subscriber) when new price is available
