@@ -81,7 +81,7 @@ export function StockCard({ symbol, name }: StockCardProps) {
     if (socket.connected) {
         onConnect();
     } else {
-        socket.connect();
+        socket.connect(); 
     }
 
     return () => {
@@ -98,10 +98,10 @@ export function StockCard({ symbol, name }: StockCardProps) {
         flash === "red" && "border-red-500 bg-red-500/10"
     )}>
       <CardHeader>
-        <CardTitle className="flex justify-between items-center">
+        <CardTitle className="flex items-center justify-between">
             {name}
             <span className={cn("text-xs font-normal px-2 py-1 rounded-full", isConnected ? "bg-green-500/20 text-green-500" : "bg-red-500/20 text-red-500")}>
-                {isConnected ? 'Live' : 'Offline'}
+                {isConnected ? `Live` : 'Offline'}
             </span>
         </CardTitle>
         <CardDescription>{symbol}</CardDescription>
@@ -113,7 +113,7 @@ export function StockCard({ symbol, name }: StockCardProps) {
             </span>
             {data && (
                 <div className="flex items-center space-x-2 text-sm">
-                    <span className="text-red-500 flex items-center">
+                    <span className="flex items-center text-red-500">
                         <ArrowUpIcon className="w-4 h-4 mr-1" />
                         +1.2% (Mock)
                     </span>
